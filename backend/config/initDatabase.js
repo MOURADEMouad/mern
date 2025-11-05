@@ -27,21 +27,8 @@ export const initDatabase = async () => {
     `);
 
     await pool.query(`
-      CREATE TABLE IF NOT EXISTS comments (
-        id SERIAL PRIMARY KEY,
-        ticket_id INTEGER NOT NULL REFERENCES tickets(id) ON DELETE CASCADE,
-        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-        comment TEXT NOT NULL,
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-      )
-    `);
-
-    await pool.query(`
       CREATE INDEX IF NOT EXISTS idx_tickets_user_id ON tickets(user_id);
       CREATE INDEX IF NOT EXISTS idx_tickets_status ON tickets(status);
-      CREATE INDEX IF NOT EXISTS idx_comments_ticket_id ON comments(ticket_id);
-      CREATE INDEX IF NOT EXISTS idx_comments_user_id ON comments(user_id);
     `);
 
     await pool.query(`
@@ -66,14 +53,6 @@ export const initDatabase = async () => {
       DROP TRIGGER IF EXISTS update_tickets_updated_at ON tickets;
       CREATE TRIGGER update_tickets_updated_at
       BEFORE UPDATE ON tickets
-      FOR EACH ROW
-      EXECUTE FUNCTION update_updated_at_column();
-    `);
-
-    await pool.query(`
-      DROP TRIGGER IF EXISTS update_comments_updated_at ON comments;
-      CREATE TRIGGER update_comments_updated_at
-      BEFORE UPDATE ON comments
       FOR EACH ROW
       EXECUTE FUNCTION update_updated_at_column();
     `);

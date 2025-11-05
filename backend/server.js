@@ -5,7 +5,6 @@ import dotenv from 'dotenv';
 import authRoutes from './routes/auth.js';
 import ticketRoutes from './routes/tickets.js';
 import userRoutes from './routes/users.js';
-import commentRoutes from './routes/comments.js';
 import { initDatabase } from './config/initDatabase.js';
 
 dotenv.config();
@@ -18,7 +17,6 @@ app.use(express.json());
 app.use('/api/auth', authRoutes);
 app.use('/api/tickets', ticketRoutes);
 app.use('/api/users', userRoutes);
-app.use('/api/comments', commentRoutes);
 
 app.get('/api/test', (req, res) => {
   res.json({ message: 'Backend is working!' });

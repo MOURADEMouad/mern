@@ -17,7 +17,6 @@ A full-stack ticketing system built with React.js (frontend) and Express.js + No
 - **Ticket Management**
   - Create, read, update, and delete tickets
   - Status tracking (open, in-progress, resolved, closed)
-  - Ticket comments (optional feature)
   - Role-based ticket visibility
 
 - **Admin Features**
@@ -155,14 +154,6 @@ The frontend will run on `http://localhost:5173` (or another port if 5173 is bus
 - `created_at`: TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 - `updated_at`: TIMESTAMP DEFAULT CURRENT_TIMESTAMP (auto-updated via trigger)
 
-### Comments Table
-- `id`: SERIAL PRIMARY KEY (auto-generated)
-- `ticket_id`: INTEGER NOT NULL REFERENCES tickets(id) ON DELETE CASCADE
-- `user_id`: INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE
-- `comment`: TEXT NOT NULL
-- `created_at`: TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-- `updated_at`: TIMESTAMP DEFAULT CURRENT_TIMESTAMP (auto-updated via trigger)
-
 ## 🔌 API Endpoints
 
 ### Authentication
@@ -180,12 +171,6 @@ The frontend will run on `http://localhost:5173` (or another port if 5173 is bus
 - `GET /api/users` - Get all users
 - `PUT /api/users/:id` - Update user role
 - `DELETE /api/users/:id` - Delete user
-
-### Comments (Optional)
-- `POST /api/comments` - Add comment to a ticket
-- `GET /api/comments/:ticketId` - Get all comments for a ticket
-- `PUT /api/comments/:id` - Update comment
-- `DELETE /api/comments/:id` - Delete comment
 
 ## 👤 Default Roles
 
@@ -211,13 +196,11 @@ ticketing-system/
 │   │   └── auth.js          # Authentication & authorization middleware
 │   ├── models/
 │   │   ├── User.js          # User model
-│   │   ├── Ticket.js        # Ticket model
-│   │   └── Comment.js       # Comment model (optional)
+│   │   └── Ticket.js        # Ticket model
 │   ├── routes/
 │   │   ├── auth.js          # Authentication routes
 │   │   ├── tickets.js       # Ticket routes
-│   │   ├── users.js         # User management routes
-│   │   └── comments.js      # Comment routes (optional)
+│   │   └── users.js         # User management routes
 │   ├── .env                 # Environment variables
 │   ├── package.json
 │   └── server.js            # Express server entry point
